@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Brand Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 py-10 px-4 sm:px-6 lg:px-8">
+
+<div class="max-w-4xl mx-auto">
+    <div class="flex justify-between items-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-800">Brand Management</h2>
+        <div class="space-x-3">
+            <a th:href="@{/brands/add}"
+               class="px-4 py-2 bg-green-600 rounded-lg font-semibold text-sm text-white hover:bg-green-700 transition">
+                + Add Brand
+            </a>
+            <a th:href="@{/}"
+               class="px-4 py-2 bg-indigo-600 rounded-lg font-semibold text-sm text-white hover:bg-indigo-700 transition">
+                ← Back to Devices
+            </a>
+        </div>
+    </div>
+
+    <div class="overflow-hidden bg-white shadow-md rounded-xl border border-gray-200">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-800 text-white">
+            <tr>
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider">ID</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider">Brand Name</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider">Description</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider">Number of Devices</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider">Actions</th>
+            </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+            <tr th:each="brand : ${brands}" class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${brand.id}"></td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 font-semibold"
+                    th:text="${brand.name}"></td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600" th:text="${brand.description}"></td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                    <span class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-md text-xs font-medium border border-blue-100"
+                          th:text="${brand.devices != null ? brand.devices.size() : 0}">
+                    </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm space-x-2">
+                    <a th:href="@{/brands/edit/{id}(id=${brand.id})}"
+                       class="px-3 py-1 bg-blue-500 text-white rounded-md text-xs hover:bg-blue-600 transition">
+                        Edit
+                    </a>
+                    <form method="post" th:action="@{/brands/delete/{id}(id=${brand.id})}"
+                          class="inline"
+                          onsubmit="return confirm('Are you sure? All devices will have brand set to null.');">
+                        <button type="submit"
+                                class="px-3 py-1 bg-red-500 text-white rounded-md text-xs hover:bg-red-600 transition">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(brands)}">
+                <td colspan="5" class="px-6 py-10 text-center text-gray-500 italic">No brands found.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="mt-12 text-center text-gray-400 text-xs tracking-widest uppercase">&copy; 2026 Device Management - Atmin
+        System</p>
+</div>
+
+</body>
+</html>
+
